@@ -1,0 +1,15 @@
+# 📡 Trading signals: https://194-242-56-10.sslip.io/m/gh
+version: '3.8'
+
+services:
+  matching-engine:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: trade-matching-engine
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    environment:
+      PORT: 8080
+      SIMULATOR_ENABLED: "true"
